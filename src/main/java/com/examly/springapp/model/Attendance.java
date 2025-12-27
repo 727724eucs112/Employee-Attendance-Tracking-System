@@ -1,0 +1,75 @@
+package com.examly.springapp.model;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+
+@Entity
+public class Attendance {
+    @Id
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private long attendanceId;
+    @ManyToOne
+    @JoinColumn(name="employee_id")
+    private Employee employee;
+    private LocalDate date;
+    private LocalTime checkInTime;
+    private LocalTime checkOutTime;
+
+    public Attendance(){
+    }
+        public Attendance(Employee employee,LocalDate date,LocalTime checkInTime,LocalTime checkOutTime)
+        {
+           this.employee=employee;
+           this.date=date;
+           this.checkInTime=checkInTime;
+           this.checkOutTime=checkOutTime;
+
+        }
+        public Long getAttendanceId()
+        {
+            return attendanceId;
+        }
+        public void setAttendanceId(Long attendanceId)
+        {
+            this.attendanceId=attendanceId;
+        }
+        public Employee getEmployee(){
+            return employee;
+
+
+        }
+        public void setEmployee(Employee employee)
+        {
+            this.employee=employee;
+
+        }
+        public LocalDate getDate(){
+             return date;
+
+        }
+        public void setDate(LocalDate date)
+        {
+          this.date=date;
+        }
+    
+        public LocalTime getcheckInTime(){
+            return checkInTime;
+        }
+        public void setCheckInTime(LocalTime checkInTime){
+           this.checkInTime=checkInTime;
+        }
+        public LocalTime getcheckOutTime(){
+            return checkOutTime;
+        }
+        public void setCheckOutTime(LocalTime checkOutTime){
+           this.checkOutTime=checkOutTime;
+        }
+
+}
